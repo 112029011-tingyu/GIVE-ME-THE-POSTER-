@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>#01 別急著丟！食物殘渣再利用｜Style A：Q版衛教布告欄風</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-desk: #e6ece8;
+      --paper: #fffdf6;
+      --ink: #24332c;
+      --ink-muted: #55665e;
+      --primary: #2d7a58;
+      --primary-soft: #e3f3eb;
+      --accent: #f28c38;
+      --accent-soft: #fff1e2;
+      --danger: #d94f4f;
+      --danger-soft: #fdeaea;
+      --coffee: #7c4d2b;
+      --coffee-soft: #f5ece4;
+      --bean: #d99b26;
+      --bean-soft: #fdf6df;
+      --border: #24332c;
+      --shadow: #cfe0d6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--bg-desk);
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      color: var(--ink);
+      display: flex;
+      justify-content: center;
+      padding: 24px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 直式 A4 單頁畫布 */
+    .poster {
+      width: 210mm;
+      height: 297mm;
+      background: var(--paper);
+      padding: 13mm 14mm 12mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 18px 45px rgba(24, 42, 33, 0.14);
+      border-radius: 4px;
+    }
+
+    /* 背景低干擾點陣質感（列印友善） */
+    .poster::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(45, 122, 88, 0.08) 1px, transparent 1px);
+      background-size: 16px 16px;
+      pointer-events: none;
+    }
+
+    .poster > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* 1. 頁首區 */
+    .header {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      border-bottom: 3px dashed #c8d8ce;
+      padding-bottom: 12px;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .series-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      border: 2px solid var(--border);
+      box-shadow: 2px 2px 0 var(--border);
+      letter-spacing: 0.04em;
+    }
+
+    .category-tag {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 2px solid var(--primary);
+    }
+
+    .main-title {
+      font-size: 36px;
+      font-weight: 900;
+      line-height: 1.22;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+      margin-top: 2px;
+    }
+
+    .main-title .highlight {
+      color: var(--primary);
+      background: linear-gradient(transparent 62%, #d4f0df 62%);
+      padding: 0 4px;
+    }
+
+    /* 2. 核心破題區：Q版衛教角色問答對比 */
+    .qa-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .bubble-card {
+      border: 2.5px solid var(--border);
+      border-radius: 20px;
+      padding: 13px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      position: relative;
+    }
+
+    .bubble-card.myth {
+      background: var(--danger-soft);
+      box-shadow: 4px 4px 0 #f2c6c6;
+    }
+
+    .bubble-card.truth {
+      background: var(--primary-soft);
+      box-shadow: 4px 4px 0 #bfe0cd;
+    }
+
+    .mascot-box {
+      flex-shrink: 0;
+      width: 64px;
+      height: 64px;
+      background: #fff;
+      border: 2.5px solid var(--border);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qa-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 2px 9px;
+      border-radius: 999px;
+      color: #fff;
+      margin-bottom: 5px;
+      letter-spacing: 0.05em;
+    }
+
+    .myth .qa-badge { background: var(--danger); }
+    .truth .qa-badge { background: var(--primary); }
+
+    .qa-text {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.48;
+      color: var(--ink);
+    }
+
+    /* 3. JS 繪製的說明圖表區：去向與影響對比 */
+    .diagram-box {
+      background: #fff;
+      border: 2.5px solid var(--border);
+      border-radius: 20px;
+      padding: 13px 16px 12px;
+      box-shadow: 4px 4px 0 var(--shadow);
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .section-heading h2 {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-heading h2::before {
+      content: "";
+      width: 8px;
+      height: 18px;
+      background: var(--accent);
+      border-radius: 4px;
+      display: inline-block;
+    }
+
+    .section-sub {
+      font-size: 12px;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    #diagram-canvas-a {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* 4. 三大重點圖解卡 */
+    .points-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .point-card {
+      background: #fff;
+      border: 2.5px solid var(--border);
+      border-radius: 18px;
+      padding: 13px 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 3px 3px 0 var(--shadow);
+    }
+
+    .point-card.p1 { background: #fff9f9; }
+    .point-card.p2 { background: var(--coffee-soft); }
+    .point-card.p3 { background: var(--bean-soft); }
+
+    .point-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .point-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      font-weight: 900;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #fff;
+    }
+
+    .point-icon-wrap {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: #fff;
+      border: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .point-title {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .point-desc {
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .point-steps {
+      margin-top: auto;
+      padding-top: 6px;
+      border-top: 1.5px dashed rgba(36, 51, 44, 0.2);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .mini-chip {
+      font-size: 11px;
+      font-weight: 700;
+      background: #fff;
+      border: 1.5px solid rgba(36, 51, 44, 0.3);
+      padding: 2px 8px;
+      border-radius: 999px;
+      color: var(--ink);
+    }
+
+    /* 5. 日常行動建議＋頁尾資料來源 */
+    .footer-area {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .action-banner {
+      background: var(--accent-soft);
+      border: 2.5px solid var(--border);
+      border-radius: 16px;
+      padding: 11px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 3px 3px 0 #f0cfa9;
+    }
+
+    .action-badge {
+      background: var(--accent);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 900;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 2px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .action-text {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .sources-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      padding-top: 6px;
+      border-top: 2px solid #dce6df;
+    }
+
+    .sources-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .sources-list strong {
+      color: var(--ink);
+    }
+
+    .brand-mark {
+      text-align: right;
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 12px;
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 0;
+      }
+      body {
+        background: none;
+        padding: 0;
+      }
+      .poster {
+        box-shadow: none;
+        border-radius: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="poster" id="poster">
+    <!-- 1. 頁首區 -->
+    <header class="header">
+      <div class="header-top">
+        <div class="series-pill">🌱 日常環保迷思破除｜#01</div>
+        <div class="category-tag">日常減廢｜廚餘迷思</div>
+      </div>
+      <h1 class="main-title">別急著丟！<span class="highlight">食物殘渣再利用</span></h1>
+    </header>
+
+    <!-- 2. 常見迷思 vs 一句話破題（Q版角色對話） -->
+    <section class="qa-section" aria-label="迷思與正解對比">
+      <div class="bubble-card myth">
+        <div class="mascot-box" aria-hidden="true">
+          <!-- Q版發問小豆苗（SVG簡約衛教角色） -->
+          <svg width="46" height="46" viewBox="0 0 64 64" fill="none">
+            <circle cx="32" cy="36" r="20" fill="#FFE0D6" stroke="#24332C" stroke-width="3"/>
+            <path d="M32 16 C32 8, 42 6, 44 12 C40 16, 35 16, 32 16Z" fill="#7CC68D" stroke="#24332C" stroke-width="2.5"/>
+            <circle cx="25" cy="35" r="2.6" fill="#24332C"/>
+            <circle cx="39" cy="35" r="2.6" fill="#24332C"/>
+            <path d="M27 44 Q32 41 37 44" stroke="#24332C" stroke-width="2.5" stroke-linecap="round"/>
+            <text x="45" y="25" font-size="16" font-weight="900" fill="#D94F4F">?</text>
+          </svg>
+        </div>
+        <div>
+          <span class="qa-badge">✕ 常見迷思</span>
+          <p class="qa-text">咖啡渣、豆渣都是天然的，直接丟進一般垃圾沒關係吧？</p>
+        </div>
+      </div>
+
+      <div class="bubble-card truth">
+        <div class="mascot-box" aria-hidden="true">
+          <!-- Q版環保小隊長（SVG簡約衛教角色） -->
+          <svg width="46" height="46" viewBox="0 0 64 64" fill="none">
+            <circle cx="32" cy="36" r="20" fill="#D6F5E3" stroke="#24332C" stroke-width="3"/>
+            <path d="M32 16 C28 7, 18 7, 19 14 C23 17, 28 16, 32 16Z" fill="#2D7A58" stroke="#24332C" stroke-width="2.5"/>
+            <path d="M32 16 C36 7, 46 7, 45 14 C41 17, 36 16, 32 16Z" fill="#7CC68D" stroke="#24332C" stroke-width="2.5"/>
+            <path d="M22 34 Q25 31 28 34" stroke="#24332C" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M36 34 Q39 31 42 34" stroke="#24332C" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M26 42 Q32 48 38 42" stroke="#24332C" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <span class="qa-badge">✓ 一句話破題</span>
+          <p class="qa-text">水分過高會傷焚化爐！先乾燥再利用或分類生廚餘才正確。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 說明圖表區（JS 生成衛教分流圖表） -->
+    <section class="diagram-box" aria-label="食物殘渣去向說明圖表">
+      <div class="section-heading">
+        <h2>一圖看懂：濕廢渣為什麼不能進一般垃圾？</h2>
+        <span class="section-sub">路徑比一比｜處理方式決定環境負擔</span>
+      </div>
+      <svg id="diagram-canvas-a" viewBox="0 0 680 215" xmlns="http://www.w3.org/2000/svg"></svg>
+    </section>
+
+    <!-- 4. 三大重點圖解卡 -->
+    <section class="points-grid" aria-label="三大重點圖解">
+      <article class="point-card p1">
+        <div class="point-top">
+          <span class="point-num">1</span>
+          <div class="point-icon-wrap" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+              <path d="M7 26H25V13L20 16V11L14 15V9H8V26Z" fill="#FDEAEA" stroke="#24332C" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M11 6C11 4 13 3 13 2" stroke="#D94F4F" stroke-width="2" stroke-linecap="round"/>
+              <path d="M16 19C16 21 14 23 16 24C18 23 16 21 16 19Z" fill="#4BA3E3"/>
+            </svg>
+          </div>
+        </div>
+        <h3 class="point-title">濕渣丟垃圾傷爐體</h3>
+        <p class="point-desc">天然廢渣含水量高，直接焚化會降低爐內溫度、縮短焚化爐壽命；若不留用應投入<strong>生廚餘</strong>。</p>
+        <div class="point-steps">
+          <span class="mini-chip">✕ 一般垃圾</span>
+          <span class="mini-chip">✓ 生廚餘回收</span>
+        </div>
+      </article>
+
+      <article class="point-card p2">
+        <div class="point-top">
+          <span class="point-num">2</span>
+          <div class="point-icon-wrap" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+              <path d="M8 12H22L20 24H10L8 12Z" fill="#DFC3AA" stroke="#24332C" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M22 14H24.5C25.8 14 26.5 15 26.5 16.5C26.5 18 25.8 19 24.5 19H21.2" stroke="#24332C" stroke-width="2"/>
+              <circle cx="15" cy="7" r="2.2" fill="#F28C38"/>
+              <path d="M15 3V4M11 5L12 6M19 5L18 6" stroke="#F28C38" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+        <h3 class="point-title">咖啡渣先烘乾再用</h3>
+        <p class="point-desc">微孔結構具吸附力，先<strong>日曬或微波烘乾</strong>避免發霉，可當鞋櫃冰箱除臭袋，或沾水刷除油垢。</p>
+        <div class="point-steps">
+          <span class="mini-chip">☀ 乾燥防霉</span>
+          <span class="mini-chip">👟 除濕除臭</span>
+        </div>
+      </article>
+
+      <article class="point-card p3">
+        <div class="point-top">
+          <span class="point-num">3</span>
+          <div class="point-icon-wrap" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+              <ellipse cx="14" cy="19" rx="9" ry="5" fill="#FFE6A7" stroke="#24332C" stroke-width="2"/>
+              <path d="M23 19L29 16" stroke="#24332C" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="12" cy="18" r="1.5" fill="#D99B26"/>
+              <circle cx="16" cy="19" r="1.5" fill="#D99B26"/>
+              <circle cx="14" cy="21" r="1.5" fill="#D99B26"/>
+            </svg>
+          </div>
+        </div>
+        <h3 class="point-title">豆渣變豆酥與吸油</h3>
+        <p class="point-desc">小火慢炒成金黃<strong>「豆酥」</strong>入菜添營養，也能直接覆蓋廚房油漬吸附油污，或作天然堆肥。</p>
+        <div class="point-steps">
+          <span class="mini-chip">🍳 乾炒入菜</span>
+          <span class="mini-chip">🧽 吸附油污</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- 5. 日常行動建議＋資料來源區 -->
+    <footer class="footer-area">
+      <div class="action-banner">
+        <span class="action-badge">💡 今日小行動</span>
+        <p class="action-text">下次泡完咖啡或煮豆漿，試著留下殘渣烘乾當天然除臭包吧！</p>
+      </div>
+
+      <div class="sources-bar">
+        <div class="sources-list">
+          <span><strong>資料來源：</strong>RE-THINK 重新思考《食物殘渣再利用》rethinktw.org/eco-news/food-scraps-reuse/</span>
+          <span><strong>參考法規：</strong>行政院環境部｜廚餘與廢渣分類及再利用資訊（moenv.gov.tw）</span>
+        </div>
+        <div class="brand-mark" style="white-space: nowrap;">
+          日常環保衛教系列 #01<br />
+          <span style="font-weight:500; color:#55665e;">Style A｜Q版布告欄</span>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // 以資料驅動的方式繪製 SVG 衛教說明圖表（未來系列可共用同一套圖表繪製函式）
+    (function renderStyleADiagram() {
+      const svg = document.getElementById("diagram-canvas-a");
+      const ns = "http://www.w3.org/2000/svg";
+
+      function el(tag, attrs, text) {
+        const node = document.createElementNS(ns, tag);
+        for (const [k, v] of Object.entries(attrs || {})) {
+          node.setAttribute(k, v);
+        }
+        if (text !== undefined) node.textContent = text;
+        return node;
+      }
+
+      // 起點節點：咖啡渣 / 豆渣 / 茶渣
+      svg.appendChild(el("rect", {
+        x: 6, y: 66, width: 126, height: 82, rx: 16,
+        fill: "#FFF6E5", stroke: "#24332C", "stroke-width": 2.5
+      }));
+      svg.appendChild(el("text", { x: 69, y: 95, "text-anchor": "middle", "font-size": 14, "font-weight": 900, fill: "#24332C" }, "濕潤食物殘渣"));
+      svg.appendChild(el("text", { x: 69, y: 117, "text-anchor": "middle", "font-size": 12, "font-weight": 600, fill: "#7C4D2B" }, "咖啡渣・豆渣・茶渣"));
+      svg.appendChild(el("text", { x: 69, y: 135, "text-anchor": "middle", "font-size": 11, "font-weight": 700, fill: "#4BA3E3" }, "💧 含水量高"));
+
+      // 分流線條（上：NG、下：OK）
+      svg.appendChild(el("path", {
+        d: "M 132 95 C 165 95, 165 44, 198 44",
+        fill: "none", stroke: "#D94F4F", "stroke-width": 3, "stroke-dasharray": "5 4"
+      }));
+      svg.appendChild(el("path", {
+        d: "M 132 120 C 165 120, 165 156, 198 156",
+        fill: "none", stroke: "#2D7A58", "stroke-width": 3
+      }));
+
+      // 上路線：NG 一般垃圾 → 焚化爐降溫
+      svg.appendChild(el("rect", {
+        x: 198, y: 10, width: 472, height: 68, rx: 14,
+        fill: "#FDEAEA", stroke: "#D94F4F", "stroke-width": 2
+      }));
+      svg.appendChild(el("rect", { x: 210, y: 21, width: 64, height: 22, rx: 11, fill: "#D94F4F" }));
+      svg.appendChild(el("text", { x: 242, y: 36, "text-anchor": "middle", "font-size": 11, "font-weight": 900, fill: "#FFF" }, "✕ 錯誤"));
+      svg.appendChild(el("text", { x: 286, y: 37, "font-size": 14, "font-weight": 900, fill: "#24332C" }, "直接丟一般垃圾 ➔ 進焚化爐"));
+      svg.appendChild(el("text", { x: 212, y: 62, "font-size": 12.5, "font-weight": 600, fill: "#7A2E2E" }, "水分過多吸熱，導致爐溫不足、燃燒效率降、縮短設備壽命"));
+
+      // 溫度指示條（示意：高負荷）
+      svg.appendChild(el("rect", { x: 545, y: 22, width: 110, height: 14, rx: 7, fill: "#FFF", stroke: "#D94F4F", "stroke-width": 1.5 }));
+      svg.appendChild(el("rect", { x: 547, y: 24, width: 92, height: 10, rx: 5, fill: "#D94F4F" }));
+      svg.appendChild(el("text", { x: 600, y: 55, "text-anchor": "middle", "font-size": 11, "font-weight": 700, fill: "#D94F4F" }, "焚化爐負荷 ↑"));
+
+      // 下路線：OK 兩條正確路徑
+      svg.appendChild(el("rect", {
+        x: 198, y: 92, width: 472, height: 116, rx: 14,
+        fill: "#E9F7EF", stroke: "#2D7A58", "stroke-width": 2
+      }));
+      svg.appendChild(el("rect", { x: 210, y: 103, width: 64, height: 22, rx: 11, fill: "#2D7A58" }));
+      svg.appendChild(el("text", { x: 242, y: 118, "text-anchor": "middle", "font-size": 11, "font-weight": 900, fill: "#FFF" }, "✓ 正確"));
+      svg.appendChild(el("text", { x: 286, y: 119, "font-size": 14, "font-weight": 900, fill: "#24332C" }, "二選一循環路徑：居家再利用 or 生廚餘"));
+
+      // 內部兩個步驟卡
+      svg.appendChild(el("rect", { x: 212, y: 134, width: 220, height: 62, rx: 10, fill: "#FFF", stroke: "#2D7A58", "stroke-width": 1.8 }));
+      svg.appendChild(el("text", { x: 224, y: 155, "font-size": 13, "font-weight": 900, fill: "#2D7A58" }, "① 乾燥／加熱再生"));
+      svg.appendChild(el("text", { x: 224, y: 174, "font-size": 11.5, "font-weight": 600, fill: "#43554C" }, "咖啡渣烘乾 ➔ 除臭、除濕、去油"));
+      svg.appendChild(el("text", { x: 224, y: 189, "font-size": 11.5, "font-weight": 600, fill: "#43554C" }, "豆渣乾炒 ➔ 豆酥入菜、吸附油垢"));
+
+      svg.appendChild(el("rect", { x: 444, y: 134, width: 214, height: 62, rx: 10, fill: "#FFF", stroke: "#2D7A58", "stroke-width": 1.8 }));
+      svg.appendChild(el("text", { x: 456, y: 155, "font-size": 13, "font-weight": 900, fill: "#2D7A58" }, "② 分類投入生廚餘"));
+      svg.appendChild(el("text", { x: 456, y: 174, "font-size": 11.5, "font-weight": 600, fill: "#43554C" }, "不需留用時，瀝水後交給"));
+      svg.appendChild(el("text", { x: 456, y: 189, "font-size": 11.5, "font-weight": 600, fill: "#43554C" }, "堆肥／生質能源回收體系"));
+    })();
+  </script>
+</body>
+</html>

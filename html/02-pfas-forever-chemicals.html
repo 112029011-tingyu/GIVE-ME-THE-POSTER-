@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>#02 PFAS 是什麼？永久化學物質｜活潑莫蘭迪版</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Design Token（固定不可改） ── */
+    :root {
+      --bg-desk:      #e6ece8;
+      --paper:        #fffdf6;
+      --ink:          #24332c;
+      --ink-muted:    #55665e;
+      --primary:      #2d7a58;
+      --primary-soft: #e3f3eb;
+      --accent:       #f28c38;
+      --accent-soft:  #fff1e2;
+      --danger:       #d94f4f;
+      --danger-soft:  #fdeaea;
+      --shadow:       #cfe0d6;
+      --border:       #24332c;
+
+      /* 活潑版：莫蘭迪底色 + 高飽和重點色 */
+      --m-sage:       #7fa990;
+      --m-sage-lt:    #d8ebe0;
+      --m-dusk:       #b09aad;
+      --m-dusk-lt:    #ede6f0;
+      --m-clay:       #c48b6e;
+      --m-clay-lt:    #f7ece5;
+      --m-teal:       #5a9faf;
+      --m-teal-lt:    #e0f2f6;
+      /* 重點醒目色（高飽和，限用於關鍵標示） */
+      --pop-green:    #1a9e60;
+      --pop-orange:   #e87f1a;
+      --pop-red:      #d43030;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg-desk);
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      color: var(--ink);
+      display: flex;
+      justify-content: center;
+      padding: 24px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── 直式 A4 畫布 ── */
+    .poster {
+      width: 210mm;
+      height: 297mm;
+      background: var(--paper);
+      padding: 13mm 14mm 12mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 18px 45px rgba(24, 42, 33, 0.14);
+      border-radius: 4px;
+    }
+    .poster::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(45, 122, 88, 0.08) 1px, transparent 1px);
+      background-size: 16px 16px;
+      pointer-events: none;
+    }
+    .poster > * { position: relative; z-index: 1; }
+
+    /* ─── 區塊 1：頁首（活潑版：有彩色強調標題底色） ─── */
+    .header {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      border-bottom: 3px dashed #c0d4c8;
+      padding-bottom: 11px;
+    }
+    .header-top { display: flex; align-items: center; justify-content: space-between; }
+
+    .series-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: var(--primary); color: #fff; font-weight: 700; font-size: 13px;
+      padding: 5px 14px; border-radius: 999px;
+      border: 2.5px solid var(--border); box-shadow: 3px 3px 0 var(--border);
+    }
+    .category-tag {
+      font-size: 12.5px; font-weight: 700; color: var(--primary);
+      background: var(--primary-soft); padding: 4px 12px;
+      border-radius: 999px; border: 2px solid var(--primary);
+    }
+    .main-title {
+      font-size: 37px; font-weight: 900; line-height: 1.2; letter-spacing: 0.02em;
+    }
+    .main-title .title-plain { color: var(--ink); }
+    .main-title .highlight {
+      color: #fff;
+      background: var(--pop-green);
+      padding: 1px 8px;
+      border-radius: 8px;
+      border: 2.5px solid var(--border);
+      box-shadow: 3px 3px 0 var(--border);
+      display: inline-block;
+      line-height: 1.3;
+    }
+
+    /* ─── 區塊 2：Q版問答對比（活潑版：粗框＋高對比標籤） ─── */
+    .qa-section { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
+    .bubble-card {
+      border: 2.5px solid var(--border); border-radius: 20px;
+      padding: 12px 13px; display: flex; align-items: center; gap: 11px;
+    }
+    .bubble-card.myth {
+      background: var(--danger-soft); box-shadow: 4px 4px 0 #f0b8b8;
+    }
+    .bubble-card.truth {
+      background: var(--primary-soft); box-shadow: 4px 4px 0 #bfe0cd;
+    }
+    .mascot-box {
+      flex-shrink: 0; width: 64px; height: 64px;
+      background: #fff; border: 2.5px solid var(--border);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    }
+    .qa-badge {
+      display: inline-block; font-size: 11.5px; font-weight: 900;
+      padding: 3px 10px; border-radius: 999px; color: #fff; margin-bottom: 5px;
+      border: 2px solid var(--border);
+    }
+    .myth .qa-badge { background: var(--pop-red); box-shadow: 2px 2px 0 var(--border); }
+    .truth .qa-badge { background: var(--pop-green); box-shadow: 2px 2px 0 var(--border); }
+    .qa-text { font-size: 15px; font-weight: 700; line-height: 1.48; color: var(--ink); }
+
+    /* ─── 區塊 3：說明圖表 ─── */
+    .diagram-box {
+      background: #fff; border: 2.5px solid var(--border);
+      border-radius: 20px; padding: 13px 16px 12px;
+      box-shadow: 4px 4px 0 var(--shadow);
+    }
+    .section-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+    .section-heading h2 {
+      font-size: 16px; font-weight: 900; color: var(--ink);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .section-heading h2::before {
+      content: ""; width: 8px; height: 18px;
+      background: var(--pop-orange); border-radius: 4px; display: inline-block;
+    }
+    .section-sub { font-size: 11.5px; color: var(--ink-muted); font-weight: 500; }
+
+    /* ─── 區塊 4：三大重點圖解卡 ─── */
+    .points-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .point-card {
+      background: #fff; border: 2.5px solid var(--border); border-radius: 18px;
+      padding: 12px 12px 13px; display: flex; flex-direction: column; gap: 7px;
+      box-shadow: 4px 4px 0 var(--shadow);
+    }
+    .point-card.p1 { background: var(--m-teal-lt); }
+    .point-card.p2 { background: var(--m-clay-lt); }
+    .point-card.p3 { background: var(--m-sage-lt); }
+
+    .point-top { display: flex; align-items: center; justify-content: space-between; }
+    .point-num {
+      width: 28px; height: 28px; border-radius: 50%;
+      border: 2.5px solid var(--border); font-weight: 900; font-size: 14px;
+      display: flex; align-items: center; justify-content: center; background: #fff;
+    }
+    .point-num.n1 { color: var(--pop-red); }
+    .point-num.n2 { color: var(--m-clay); }
+    .point-num.n3 { color: var(--pop-green); }
+
+    .point-icon-wrap {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: #fff; border: 2.5px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .point-title { font-size: 16px; font-weight: 900; color: var(--ink); line-height: 1.3; }
+    .point-desc { font-size: 12.5px; line-height: 1.55; color: var(--ink-muted); font-weight: 500; }
+    .point-steps {
+      margin-top: auto; padding-top: 6px;
+      border-top: 1.5px dashed rgba(36,51,44,0.2);
+      display: flex; flex-wrap: wrap; gap: 4px;
+    }
+    .mini-chip {
+      font-size: 11px; font-weight: 700; background: #fff;
+      border: 2px solid var(--border); padding: 2px 8px;
+      border-radius: 999px; color: var(--ink);
+    }
+    .mini-chip.ok { background: var(--pop-green); color: #fff; border-color: var(--border); }
+    .mini-chip.ng { background: var(--pop-red); color: #fff; border-color: var(--border); }
+
+    /* ─── 區塊 5：頁尾 ─── */
+    .footer-area { display: flex; flex-direction: column; gap: 9px; }
+    .action-banner {
+      background: var(--accent-soft); border: 2.5px solid var(--border);
+      border-radius: 16px; padding: 10px 15px;
+      display: flex; align-items: center; gap: 12px;
+      box-shadow: 3px 3px 0 #e8c09a;
+    }
+    .action-badge {
+      background: var(--pop-orange); color: #fff; font-size: 12.5px; font-weight: 900;
+      padding: 4px 11px; border-radius: 999px; border: 2px solid var(--border);
+      white-space: nowrap; box-shadow: 2px 2px 0 var(--border);
+    }
+    .action-text { font-size: 15px; font-weight: 700; color: var(--ink); }
+    .sources-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 11px; color: var(--ink-muted);
+      padding-top: 6px; border-top: 2px solid #d4dfd8;
+    }
+    .sources-list { display: flex; flex-direction: column; gap: 2px; }
+    .sources-list strong { color: var(--ink); }
+    .brand-mark { text-align: right; font-weight: 700; color: var(--primary); font-size: 11.5px; white-space: nowrap; }
+
+    @media print {
+      @page { size: A4 portrait; margin: 0; }
+      body { background: none; padding: 0; }
+      .poster { box-shadow: none; border-radius: 0; }
+    }
+  </style>
+</head>
+<body>
+  <main class="poster" id="poster">
+
+    <!-- 區塊 1：頁首（活潑版） -->
+    <header class="header">
+      <div class="header-top">
+        <div class="series-pill">🌱 日常環保迷思破除｜#02</div>
+        <div class="category-tag">食安減廢｜包材迷思</div>
+      </div>
+      <h1 class="main-title">
+        <span class="title-plain">PFAS 是什麼？</span><span class="highlight">永久化學物質</span>
+      </h1>
+    </header>
+
+    <!-- 區塊 2：Q版問答對比（活潑版） -->
+    <section class="qa-section" aria-label="迷思與正解對比">
+      <div class="bubble-card myth">
+        <div class="mascot-box" aria-hidden="true">
+          <!-- 活潑版迷思角色：誇張問號、眉毛上揚、動態感 -->
+          <svg width="48" height="48" viewBox="0 0 64 64" fill="none">
+            <circle cx="32" cy="37" r="21" fill="#FFE4E0" stroke="#24332c" stroke-width="2.5"/>
+            <!-- 嫩芽：歪一邊帶動感 -->
+            <path d="M34 17 C36 10, 44 9, 43 15 C39 18, 35 17, 34 17Z" fill="#8aab94" stroke="#24332c" stroke-width="2"/>
+            <path d="M34 17 C32 11, 28 10, 27 15 C30 18, 33 17, 34 17Z" fill="#bdd9c8" stroke="#24332c" stroke-width="2"/>
+            <!-- 誇張困惑眉毛 -->
+            <path d="M22 32 Q25 29 28 31" stroke="#24332c" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M36 31 Q39 29 42 32" stroke="#24332c" stroke-width="2.2" stroke-linecap="round"/>
+            <!-- 眼睛（大圓眼強調困惑） -->
+            <circle cx="25" cy="36" r="3.2" fill="#24332c"/>
+            <circle cx="39" cy="36" r="3.2" fill="#24332c"/>
+            <circle cx="26" cy="35" r="1.1" fill="#fff"/>
+            <circle cx="40" cy="35" r="1.1" fill="#fff"/>
+            <!-- 嘴巴（歪嘴困惑） -->
+            <path d="M27 44 Q29 42 32 43 Q35 44 37 42" stroke="#24332c" stroke-width="2" stroke-linecap="round"/>
+            <!-- 大問號 -->
+            <path d="M48 20 Q52 15 48 22 Q47 25 47 27" stroke="#d43030" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="47" cy="31" r="2" fill="#d43030"/>
+          </svg>
+        </div>
+        <div>
+          <span class="qa-badge">✕ 常見迷思</span>
+          <p class="qa-text">號稱可生物分解、可堆肥的紙餐盒，一定比較安全吧？</p>
+        </div>
+      </div>
+
+      <div class="bubble-card truth">
+        <div class="mascot-box" aria-hidden="true">
+          <!-- 活潑版環保隊長：誇張笑臉、腮紅大、雙手比讚 -->
+          <svg width="48" height="48" viewBox="0 0 64 64" fill="none">
+            <circle cx="32" cy="37" r="21" fill="#D4F0E0" stroke="#24332c" stroke-width="2.5"/>
+            <!-- 雙葉：飽滿寬葉 -->
+            <path d="M32 17 C26 7, 14 8, 17 15 C22 19, 29 17, 32 17Z" fill="#2d7a58" stroke="#24332c" stroke-width="2"/>
+            <path d="M32 17 C38 7, 50 8, 47 15 C42 19, 35 17, 32 17Z" fill="#6abf90" stroke="#24332c" stroke-width="2"/>
+            <!-- 開心彎眼（有神） -->
+            <path d="M22 36 Q25 31 28 36" stroke="#24332c" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M36 36 Q39 31 42 36" stroke="#24332c" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- 大腮紅 -->
+            <circle cx="20" cy="42" r="4.5" fill="#f9c0b8" opacity="0.75"/>
+            <circle cx="44" cy="42" r="4.5" fill="#f9c0b8" opacity="0.75"/>
+            <!-- 大笑嘴 -->
+            <path d="M24 44 Q32 52 40 44" stroke="#24332c" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <span class="qa-badge">✓ 一句話破題</span>
+          <p class="qa-text">不一定！防油包材可能含 PFAS，難分解還會累積體內。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 區塊 3：說明圖表（活潑版：高對比警示色） -->
+    <section class="diagram-box" aria-label="說明圖表">
+      <div class="section-heading">
+        <h2>一圖看懂：PFAS 的 4 大危害</h2>
+        <span class="section-sub">耐用的背後｜隱憂不少</span>
+      </div>
+      <svg id="diagram-canvas" viewBox="0 0 680 210" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;"></svg>
+    </section>
+
+    <!-- 區塊 4：三大重點圖解卡（活潑版：活潑插畫＋醒目序號） -->
+    <section class="points-grid" aria-label="三大重點圖解">
+      <article class="point-card p1">
+        <div class="point-top">
+          <span class="point-num n1">1</span>
+          <div class="point-icon-wrap" aria-hidden="true">
+            <!-- 插畫：含氟分子結構（霧藍） -->
+            <svg width="30" height="30" viewBox="0 0 36 36" fill="none">
+              <line x1="18" y1="17" x2="8" y2="9" stroke="#24332c" stroke-width="2" stroke-linecap="round"/>
+              <line x1="18" y1="17" x2="29" y2="9" stroke="#24332c" stroke-width="2" stroke-linecap="round"/>
+              <line x1="18" y1="17" x2="18" y2="30" stroke="#24332c" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="8" cy="9" r="3.6" fill="#fff" stroke="#24332c" stroke-width="2"/>
+              <circle cx="29" cy="9" r="3.6" fill="#fff" stroke="#24332c" stroke-width="2"/>
+              <circle cx="18" cy="30" r="3.6" fill="#fff" stroke="#24332c" stroke-width="2"/>
+              <circle cx="18" cy="17" r="5.5" fill="#5a9faf" stroke="#24332c" stroke-width="2"/>
+              <circle cx="30" cy="25" r="2" fill="#e87f1a"/>
+            </svg>
+          </div>
+        </div>
+        <h3 class="point-title">永久化學物質</h3>
+        <p class="point-desc">逾 <strong>12,000 種</strong>含氟化學物質，防油防水又耐高溫，常用在食物紙袋。</p>
+        <div class="point-steps">
+          <span class="mini-chip">💧 防油防水</span>
+          <span class="mini-chip">🔥 耐高溫</span>
+        </div>
+      </article>
+
+      <article class="point-card p2">
+        <div class="point-top">
+          <span class="point-num n2">2</span>
+          <div class="point-icon-wrap" aria-hidden="true">
+            <!-- 插畫：爆米花紙袋＋紅色警示點（陶土） -->
+            <svg width="30" height="30" viewBox="0 0 36 36" fill="none">
+              <circle cx="12" cy="9" r="3.6" fill="#fff8e0" stroke="#24332c" stroke-width="1.8"/>
+              <circle cx="18" cy="7" r="3.6" fill="#fff8e0" stroke="#24332c" stroke-width="1.8"/>
+              <circle cx="24" cy="9" r="3.6" fill="#fff8e0" stroke="#24332c" stroke-width="1.8"/>
+              <path d="M7 12 L29 12 L26.5 32 L9.5 32 Z" fill="#f7ece5" stroke="#24332c" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M14 13 L13 31" stroke="#c48b6e" stroke-width="2" stroke-linecap="round"/>
+              <path d="M22 13 L23 31" stroke="#c48b6e" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="30" cy="27" r="4.2" fill="#d43030" stroke="#24332c" stroke-width="1.6"/>
+              <line x1="30" y1="24.8" x2="30" y2="27.4" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
+              <circle cx="30" cy="29.2" r="0.8" fill="#fff"/>
+            </svg>
+          </div>
+        </div>
+        <h3 class="point-title">常見包材檢出</h3>
+        <p class="point-desc">IPEN 調查臺灣 <strong>8 件</strong>食品包材 <strong>7 件</strong>驗出，植物纖維餐盒也有檢出。</p>
+        <div class="point-steps">
+          <span class="mini-chip ng">🍿 爆米花袋</span>
+          <span class="mini-chip ng">🥡 纖維餐盒</span>
+        </div>
+      </article>
+
+      <article class="point-card p3">
+        <div class="point-top">
+          <span class="point-num n3">3</span>
+          <div class="point-icon-wrap" aria-hidden="true">
+            <!-- 插畫：自備餐碗＋嫩葉（鼠尾草綠） -->
+            <svg width="30" height="30" viewBox="0 0 36 36" fill="none">
+              <path d="M5 18 L31 18 Q30 31 18 31 Q6 31 5 18Z" fill="#d8ebe0" stroke="#24332c" stroke-width="2" stroke-linejoin="round"/>
+              <line x1="4" y1="18" x2="32" y2="18" stroke="#24332c" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M18 17 C14 9, 20 4, 25 6 C26 11, 22 16, 18 17Z" fill="#6abf90" stroke="#24332c" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M18 17 C20 13, 21 10, 23 8" stroke="#2d7a58" stroke-width="1.4" stroke-linecap="round"/>
+              <line x1="30" y1="12" x2="34" y2="5" stroke="#24332c" stroke-width="2" stroke-linecap="round"/>
+              <ellipse cx="29.6" cy="13.2" rx="2.2" ry="3" transform="rotate(25 29.6 13.2)" fill="#fff" stroke="#24332c" stroke-width="1.6"/>
+            </svg>
+          </div>
+        </div>
+        <h3 class="point-title">自備餐具最安心</h3>
+        <p class="point-desc">自備<strong>環保餐具與容器</strong>，少碰一次性防油包材，對自己和環境都好。</p>
+        <div class="point-steps">
+          <span class="mini-chip ok">✓ 自備餐具</span>
+          <span class="mini-chip ok">✓ 選無 PFAS</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- 區塊 5：頁尾 -->
+    <footer class="footer-area">
+      <div class="action-banner">
+        <span class="action-badge">💡 今日小行動</span>
+        <p class="action-text">外帶自備餐具和容器，少接觸一次性防油包材！</p>
+      </div>
+      <div class="sources-bar">
+        <div class="sources-list">
+          <span><strong>資料來源：</strong>RE-THINK 重新思考《PFAS 是什麼？》rethinktw.org/eco-news/what-is-pfas/</span>
+          <span><strong>參考調查：</strong>IPEN 17 國一次性食品包材與餐具永久化學物質調查（2024）ipen.org</span>
+        </div>
+        <div class="brand-mark">日常環保迷思破除 #02<br/><span style="font-weight:500;color:#55665e;">活潑莫蘭迪版</span></div>
+      </div>
+    </footer>
+
+  </main>
+
+  <script>
+  /* JS 繪製說明圖表：PFAS 4 大危害（中心＋4 條分支） */
+  (function() {
+    const svg = document.getElementById("diagram-canvas");
+    const ns = "http://www.w3.org/2000/svg";
+    function el(tag, a, t) {
+      const n = document.createElementNS(ns, tag);
+      for (const [k,v] of Object.entries(a||{})) n.setAttribute(k,v);
+      if (t !== undefined) n.textContent = t;
+      return n;
+    }
+
+    /* 中心節點 */
+    svg.appendChild(el("rect",{x:4,y:58,width:122,height:94,rx:14,fill:"#fff8f0",stroke:"#24332c","stroke-width":2.5}));
+    svg.appendChild(el("text",{x:65,y:93,"text-anchor":"middle","font-size":21,"font-weight":900,fill:"#24332c"},"PFAS"));
+    svg.appendChild(el("text",{x:65,y:113,"text-anchor":"middle","font-size":11.5,"font-weight":700,fill:"#55665e"},"永久性化學物質"));
+    svg.appendChild(el("text",{x:65,y:133,"text-anchor":"middle","font-size":12,"font-weight":900,fill:"#d43030"},"逾 12,000 種"));
+
+    /* 四大危害：霧藍／陶土／藕紫＋重點紅（致癌風險） */
+    const rows = [
+      {y:4,   c:"#5a9faf", bg:"#e0f2f6", t:"不易分解",     d:"像地縛靈，長期存在、持續造成影響"},
+      {y:56,  c:"#c48b6e", bg:"#f7ece5", t:"影響環境",     d:"累積污染水源、土壤，危害生態"},
+      {y:108, c:"#b09aad", bg:"#ede6f0", t:"污染回收系統", d:"混入回收累積污染，降低再生品質"},
+      {y:160, c:"#d43030", bg:"#fdeaea", t:"提高致癌風險", d:"隨水流動、累積體內，干擾荷爾蒙"}
+    ];
+    rows.forEach((r,i)=>{
+      const cy = r.y + 23;
+      /* 分支線 */
+      svg.appendChild(el("path",{d:"M126 105 C161 105, 161 "+cy+", 196 "+cy,fill:"none",stroke:r.c,"stroke-width":2.8}));
+      /* 節點 */
+      svg.appendChild(el("rect",{x:196,y:r.y,width:478,height:46,rx:13,fill:r.bg,stroke:r.c,"stroke-width":2.5}));
+      svg.appendChild(el("circle",{cx:221,cy:cy,r:12,fill:r.c,stroke:"#24332c","stroke-width":2}));
+      svg.appendChild(el("text",{x:221,y:cy+4.5,"text-anchor":"middle","font-size":13,"font-weight":900,fill:"#fff"},String(i+1)));
+      svg.appendChild(el("text",{x:242,y:cy+5,"font-size":14,"font-weight":900,fill:"#24332c"},r.t));
+      svg.appendChild(el("text",{x:350,y:cy+4.5,"font-size":11.5,"font-weight":600,fill:"#55665e"},r.d));
+    });
+  })();
+  </script>
+</body>
+</html>
